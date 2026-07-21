@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arca-status"
+version = "0.1.0"
+description = "Check ARCA/AFIP (ex-AFIP) web-service health from Python or the CLI — no credentials needed (uses WSFEv1 FEDummy)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "FactuARCA", email = "hola@factuarca.app" }]
+keywords = ["arca", "afip", "wsfev1", "fedummy", "status", "uptime", "argentina", "facturacion-electronica", "healthcheck"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+  "Natural Language :: Spanish",
+]
+dependencies = [
+  "zeep>=4.2",
+  "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+arca-status = "arca_status.cli:main"
+
+[project.urls]
+Homepage = "https://factuarca.app"
+Repository = "https://github.com/puppetmaster886/arca-status"
+Issues = "https://github.com/puppetmaster886/arca-status/issues"
+
+[tool.setuptools.packages.find]
+include = ["arca_status*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
